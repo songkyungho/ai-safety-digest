@@ -82,8 +82,47 @@ function openHashTarget() {
   }
   el.scrollIntoView();
 }
-window.addEventListener('hashchange', openHashTarget);
+// 연도 탭(첫 화면): 탭을 누르거나 좌우 화살표로 옮기면 그 해의 판만 보인다. #year-YYYY로 오면 그 탭을 고른다.
+function pickYear(y, focus) {
+  var tabs = document.querySelectorAll('.year-tab');
+  if (!tabs.length) return false;
+  if (!document.getElementById('year-' + y)) {  // 합쳐진 옛 해면 그 묶음의 탭으로
+    var merged = document.querySelector('.year-panel[data-years~="' + y + '"]');
+    if (!merged) return false;
+    y = merged.id.slice(5);
+  }
+  for (var i = 0; i < tabs.length; i++) {
+    var on = tabs[i].getAttribute('data-year') === y;
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    tabs[i].tabIndex = on ? 0 : -1;
+    document.getElementById('year-' + tabs[i].getAttribute('data-year')).hidden = !on;
+    if (on && focus) tabs[i].focus();
+  }
+  return true;
+}
+function initYearTabs() {
+  var bar = document.querySelector('.year-tabs');
+  if (!bar) return;
+  bar.addEventListener('click', function (ev) {
+    var t = ev.target.closest('.year-tab');
+    if (t) pickYear(t.getAttribute('data-year'));
+  });
+  bar.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    var tabs = [].slice.call(bar.querySelectorAll('.year-tab'));
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var n = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    ev.preventDefault(); pickYear(n.getAttribute('data-year'), true);
+  });
+}
+function yearFromHash() {
+  var m = /^#year-(\d{4})$/.exec(location.hash || '');
+  if (m) pickYear(m[1]);
+}
+window.addEventListener('hashchange', function () { yearFromHash(); openHashTarget(); });
 document.addEventListener('DOMContentLoaded', function () {
+  initYearTabs(); yearFromHash();
   openHashTarget();
   initDigestFilter();
 });

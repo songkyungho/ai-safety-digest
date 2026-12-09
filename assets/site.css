@@ -144,6 +144,14 @@ details.query-fold[open] > summary::before, details[open] > summary.tri::before 
 details.query-fold > summary .qf-state { font-weight: 500; color: var(--text-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 details.query-fold > summary .qf-state.on { color: var(--navy); font-weight: 650; }
 details.query-fold > .qf-body { padding: 4px 14px 12px; border-top: 1px solid var(--gridline); }
+/* 연도별 접기(라이브러리·연구 목록): 올해만 펼치고 지난 해는 "2025년 1,293" 한 줄. 안에는 달별 묶음이 그대로 들어간다 */
+details.year-fold { border-top: var(--bw) solid var(--hairline); }
+details.year-fold:last-of-type { border-bottom: var(--bw) solid var(--hairline); }
+details.year-fold > summary { list-style: none; cursor: pointer; padding: 12px 0; display: flex; gap: 10px; align-items: baseline;
+  font-size: var(--t-xl); font-weight: 700; color: var(--navy); letter-spacing: -0.02em; scroll-margin-top: 56px; }
+details.year-fold > summary::-webkit-details-marker { display: none; }
+details.year-fold > summary .muted { font-size: var(--t-sm); font-weight: 500; color: var(--text-muted); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+details.year-fold > .yf-body { padding: 0 0 14px; }
 
 :root {
   /* 옛 이름 별칭 — 아래 규칙이 아직 쓴다 */
@@ -417,21 +425,30 @@ a.recent-hl-row { font-size: var(--t-md); line-height: 1.7; padding: 13px 0; gap
 .archive-cell { font-size: var(--t-xs); border-radius: var(--r-field); }
 
 /* 연도별 묶음(첫 화면): 올해만 펼치고 지난 해는 한 줄씩 */
-.year-fold { border-top: 1px solid var(--border); }
-.year-fold:last-of-type { border-bottom: 1px solid var(--border); }
-.year-fold > summary {
-  cursor: pointer; list-style: none; padding: 14px 0;
-  font-size: var(--t-lg); font-weight: 700; color: var(--navy);
-  display: flex; align-items: baseline; gap: 12px;
+/* 연도 탭(첫 화면): 탭 줄 + 그 해의 판 하나. 고른 탭은 판과 한 덩어리로 이어진다 */
+.year-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 10px; margin-bottom: calc(-1 * var(--bw)); position: relative; z-index: 1; }
+.year-tab {
+  font: inherit; font-size: var(--t-sm); font-weight: 650; color: var(--muted); cursor: pointer;
+  padding: 8px 14px; background: var(--surface-2); border: var(--bw) solid var(--border);
+  border-radius: var(--r-field) var(--r-field) 0 0; font-variant-numeric: tabular-nums;
 }
-.year-fold > summary::-webkit-details-marker { display: none; }
-.year-fold > summary::before {
-  content: ""; align-self: center; width: 0; height: 0; border-left: 7px solid var(--muted);
-  border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .12s;
+.year-tab:hover { color: var(--navy); }
+.year-tab[aria-selected="true"] { background: var(--surface-1); color: var(--navy); font-weight: 700; border-bottom-color: var(--surface-1); }
+.year-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.year-panels { border: var(--bw) solid var(--border); border-radius: var(--r-box); background: var(--surface-1); padding: 14px 16px 6px; }
+.year-row.old { align-items: baseline; padding: 5px 0; }
+.year-row.old .yr-label b { flex-basis: 3em; }
+.yr-days { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 4px; }
+.yd {
+  font-size: var(--t-xs); line-height: 1.7; padding: 0 8px; border-radius: 6px; text-decoration: none;
+  font-variant-numeric: tabular-nums; font-weight: 650;
 }
-.year-fold[open] > summary::before { transform: rotate(90deg); }
-.year-fold > summary .archive-count { font-size: var(--t-sm); font-weight: 500; }
-.year-body { padding: 0 0 18px; }
+.yd.g1 { background: var(--g1); color: var(--fg); } .yd.g2 { background: var(--g2); color: var(--navy); }
+.yd.g3 { background: var(--gold); color: var(--navy); } .yd.g4 { background: var(--navy); color: var(--on-navy); }
+a.yd:hover { outline: 2px solid var(--gold); outline-offset: -1px; }
+.year-sum { margin: 0 0 10px; font-size: var(--t-lg); font-weight: 700; color: var(--navy); display: flex; align-items: baseline; gap: 12px; }
+.year-sum .archive-count { font-size: var(--t-sm); font-weight: 500; }
+.year-body { padding: 0 0 10px; }
 .year-row { display: flex; gap: 12px; align-items: center; padding: 3px 0; }
 .yr-label { flex: 0 0 8.2em; display: flex; gap: 8px; align-items: baseline; font-size: var(--t-sm); }
 .yr-label b { flex: 0 0 2.4em; color: var(--ink); }

@@ -564,8 +564,11 @@ a.yc:hover { outline: 2px solid var(--gold); outline-offset: -1px; }
 .brief-row li a.hl:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 .brief-row li .by { flex: 0 0 auto; font-size: var(--t-xs); color: var(--muted); white-space: nowrap;
   max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
+.brief-row li .dday { flex: 0 0 auto; font-family: var(--mono, ui-monospace, monospace); font-size: var(--t-xs); font-weight: 700;
+  color: var(--muted); min-width: 3.2em; margin-right: -2px; }
+.brief-row li .dday.soon { color: var(--accent); }
 .brief-row li.more a { font-size: var(--t-sm); color: var(--link); }
-.brief-row li a.hl .src { font-size: var(--t-xs); font-weight: 400; color: var(--muted); margin-right: 2px; }
+.brief-row li .src { flex: 0 0 auto; font-size: var(--t-xs); color: var(--muted); white-space: nowrap; margin-left: -4px; }
 .recent-hl-compact { margin-bottom: 22px; padding-bottom: 14px; }
 .recent-hl-compact .recent-hl-list { margin-top: 0; }
 .recent-hl-more { margin: 4px 0 0; }
@@ -579,7 +582,10 @@ a.yc:hover { outline: 2px solid var(--gold); outline-offset: -1px; }
   .brief-row { grid-template-columns: 1fr; }
   .brief-kind { padding: 0 0 2px; }
   .brief-row li { display: block; padding: 4px 0; }
-  .brief-row li a.hl { display: block; white-space: normal; }
+  /* 좁은 화면: 제목이 여러 줄로 흐르고, 출처는 줄을 바꾸지 않고 제목 끝에 이어 붙는다 */
+  .brief-row li a.hl { display: inline; white-space: normal; }
+  .brief-row li .src { margin-left: 6px; }
+  .brief-row li .dday { margin-right: 6px; }
   .brief-row li .by { display: block; max-width: none; }
 }
 .brief-row[data-kind="news"] .brief-kind { color: #474284; }

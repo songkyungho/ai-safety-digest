@@ -584,7 +584,9 @@ a.yc:hover { outline: 2px solid var(--gold); outline-offset: -1px; }
   .brief-row li { display: block; padding: 4px 0; }
   /* 좁은 화면: 제목이 여러 줄로 흐르고, 출처는 줄을 바꾸지 않고 제목 끝에 이어 붙는다 */
   .brief-row li a.hl { display: inline; white-space: normal; }
-  .brief-row li .src { margin-left: 6px; }
+  /* 제목과 출처 사이에 줄을 바꿀 자리를 둔다 — 없으면 제목 끝 낱말이 긴 출처(기관 · 날짜)에 붙어 함께 다음 줄로 밀린다 */
+  .brief-row li a.hl::after { content: " "; }
+  .brief-row li .src { margin-left: 0; }
   .brief-row li .dday { margin-right: 6px; }
   .brief-row li .by { display: block; max-width: none; }
 }

@@ -213,6 +213,9 @@ details.year-fold > .yf-body { padding: 0 0 14px; }
 }
 .filter-chip.active { border-color: var(--gold); color: var(--fg); font-weight: 600; }
 .entry.digest-hidden { display: none; }
+/* 첫 화면 브리프에서 카드 앵커(#d-…)로 왔을 때 그 카드를 짚어 준다 */
+.entry { scroll-margin-top: 16px; }
+.entry:target { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 35%, transparent); }
 .related-stories { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 8px; }
 .related-stories summary { cursor: pointer; color: var(--muted); font-size: var(--t-sm); }
 .related-stories .entry { margin: 10px 0 0; box-shadow: none; }

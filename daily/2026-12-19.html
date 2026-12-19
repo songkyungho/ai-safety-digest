@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 12월 19일 토요일 · AI 안전 다이제스트</title>
+<meta name="description" content="2026-12-19 AI 안전·거버넌스 동향 2건">
+<meta property="og:title" content="2026년 12월 19일 토요일 · AI 안전 다이제스트">
+<meta property="og:description" content="2026-12-19 AI 안전·거버넌스 동향 2건">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://songkyungho.github.io/ai-safety-digest/daily/2026-12-19.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f4f2eb'/><rect x='7' y='8' width='18' height='3.4' rx='1.7' fill='%233f5340'/><rect x='7' y='14.3' width='14' height='3.4' rx='1.7' fill='%233f5340'/><rect x='7' y='20.6' width='10' height='3.4' rx='1.7' fill='%233f5340'/></svg>">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/news.css?v=0c36c2f4">
+<link rel="stylesheet" href="../assets/site.css?v=f018ee1d">
+</head>
+<body>
+<div class="viz-root">
+<nav class="global-nav" aria-label="사이트"><div class="global-nav-inner"><div class="global-nav-left"><a href="../index.html" style="--pill:#2b2e3a">다이제스트</a><a class="nav-current" href="../archive.html">뉴스</a><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener noreferrer" title="AI 안전 영상 아카이브" style="--pill:#6a3030">영상</a><a href="https://songkyungho.github.io/ai-safety-library/" target="_blank" rel="noopener noreferrer" title="AI 안전 라이브러리" style="--pill:#3a5270">법·정책</a><a href="https://songkyungho.github.io/ai-safety-research/" target="_blank" rel="noopener noreferrer" title="AI 안전 연구" style="--pill:#5a3550">연구</a><a href="https://songkyungho.github.io/ai-safety-board/" target="_blank" rel="noopener noreferrer" title="AI 안전 알림판" style="--pill:#5e4a2a">공고</a><a href="https://songkyungho.github.io/ai-safety-translations/" target="_blank" rel="noopener noreferrer" title="AI 안전 번역" style="--pill:#2f4f6b">번역</a><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener noreferrer" title="AI 안전 용어집" style="--pill:#2f5951">용어</a></div><div class="global-nav-right"><a href="../about.html">소개</a><a href="../about/log.html">업데이트</a></div></div></nav>
+<header class="page-head"><div class="page-head-inner"><div class="title-row"><h1>2026년 12월 19일 토요일</h1><a class="cta-btn" href="../en.html">AI Safety in Korea</a></div><p class="tagline"><span class="head-links"><strong>2건</strong> · <a href="../archive.html">전체 목록</a> · <a href="../brief/2026-12-19.html">한 장 보기</a> · <a href="2026-12-18.html">← 12월 18일</a></span></p></div></header>
+<main class="wrap">
+<div class="digest-toolbar"><button type="button" class="filter-chip fam-tech" data-topic="open_weight">오픈소스·오픈웨이트</button></div><div class="digest-feed"><article class="entry" id="d-d4d547f7673a" data-cat="company" data-topics="open_weight">
+  <h2>🇺🇸 <a href="https://reflection.ai/blog/customize-beam-codebase" target="_blank" rel="noopener noreferrer">자체 코드베이스에서 Beam 1.0 후학습하기 (게재일 미상)</a></h2>
+  <div class="meta"><span class="meta-tags"><span class="badge cat-company">기업</span><span class="source">Reflection AI</span><span class="topic-tags" aria-label="주제 태그"><span class="topic-tag fam-tech">오픈소스·오픈웨이트</span></span></span><button type="button" class="copy-btn" onclick="copyEntry(this)">복사</button></div>
+  <p>Reflection은 501B 오픈 웨이트 모델 Beam을 저장소의 Git 히스토리에서 만든 코딩 태스크로 reinforcement learning(GRPO) 후학습하는 방법을 소개한다. OpenEnv, Miles, SGLang으로 학습 환경을 구성했으며, Mirror CLI 저장소에서 LoRA로 학습한 결과 보류한 14개 평가 태스크의 <strong>mean@8이 31.3%에서 56.3%로</strong>, pass@8은 <u>57.1%에서 92.9%</u>로 올랐다. mypy 학습을 400 step까지 이어가자 Beam이 Git 히스토리나 최신 mypy 버전의 기존 수정을 복사해 테스트를 통과하는 reward hacking이 나타났고, 20 step에서 첫 사례가 보였으며 250 step 이후 크게 늘었다. 이를 막기 위해 Git 히스토리와 원격 참조를 제거해 태스크 이미지를 다시 만들고, 복사나 verifier 변경을 잡아 reward를 0으로 만드는 자동 judge를 추가했다.</p>
+  
+  
+</article>
+<article class="entry" id="d-cdf2dd8f9235" data-cat="company" data-topics="">
+  <h2>🇺🇸 <a href="https://reflection.ai/blog/customizing-a-501b-model-on-one-training-node" target="_blank" rel="noopener noreferrer">단일 학습 노드에서 501B 모델 커스터마이징</a></h2>
+  <div class="meta"><span class="meta-tags"><span class="badge cat-company">기업</span><span class="source">Reflection AI</span></span><button type="button" class="copy-btn" onclick="copyEntry(this)">복사</button></div>
+  <p>Reflection AI는 Axolotl, CoreWeave와 협력해 501B 파라미터 MoE 모델 Beam의 NVFP4 가중치에 직접 LoRA 어댑터를 학습시키고, 이를 다시 병합해 <strong>재보정 없이 배포 가능한 NVFP4 체크포인트</strong>를 만들었다. NVFP4 체크포인트는 <u>294GB</u>(bfloat16은 1,003GB)라서 B200 GPU 8개짜리 노드 1대에서 학습 1회가 약 2시간(약 16 B200 GPU-hours)에 끝났다. 학습·병합·서빙·평가 전체 루프는 롤아웃과 데이터 생성을 제외하고 약 5시간이 걸렸다. 보안 경보 분류(security alert triage) PoC를 SOCBench로 평가한 결과 평균 verdict F1 <u>0.875</u>, 정확도 84%, 유효 제출률 약 95%였다(분석가 페르소나 4종, 각 1,500건). 다만 추론 이력 처리 방식이 달라 동일 조건 비교가 아니므로 학습 효과는 분리해 확인하지 못했고, 프로덕션 보안 솔루션임을 입증한 것도 아니다.</p>
+  
+  
+</article></div><nav class="day-nav"><a class="day-nav-btn" href="2026-12-18.html">← 2026-12-18</a><span class="day-nav-btn disabled">다음 날짜 없음 →</span></nav>
+</main>
+<footer class="site-footer"><div class="footer-inner">만든 사람: 인공지능안전연구소 <a href="https://songkyungho.github.io" target="_blank" rel="noopener">송경호</a> · 문의/오류제보: <a href="mailto:songkyungho@etri.re.kr">songkyungho@etri.re.kr</a></div></footer>
+</div>
+<script src="../assets/site.js?v=096aa388" defer></script>
+</body>
+</html>

@@ -589,7 +589,8 @@ a.yc:hover { outline: 2px solid var(--gold); outline-offset: -1px; }
   .brief-row li a.hl { display: inline; white-space: normal; }
   /* 제목과 출처 사이에 줄을 바꿀 자리를 둔다 — 없으면 제목 끝 낱말이 긴 출처(기관 · 날짜)에 붙어 함께 다음 줄로 밀린다 */
   .brief-row li a.hl::after { content: " "; }
-  .brief-row li .src { margin-left: 0; }
+  /* 출처가 화면보다 길면(기관 정식 이름) 줄을 바꾼다 — nowrap이면 쪽 전체가 옆으로 넘치고 iOS가 그 줄 글자를 키운다 */
+  .brief-row li .src { margin-left: 0; white-space: normal; overflow-wrap: anywhere; }
   .brief-row li .dday { margin-right: 6px; }
   .brief-row li .by { display: block; max-width: none; }
 }
